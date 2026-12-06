@@ -1,0 +1,221 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../data/site";
+
+const year = new Date().getFullYear();
+---
+
+<Base
+  title={`${site.name} | Penetration testing & security services`}
+  description="Penetration testing for web apps, APIs, mobile apps and IoT devices, plus security integrations and training."
+>
+  <div class="theme-dark">
+    <header class="wrap site-header">
+      <a class="logo" href="#top">
+        <img src="/brand/cortexdefense-lockup-dark.svg" width="899" height="196" alt={site.name} />
+      </a>
+      <nav aria-label="Main">
+        <ul class="nav-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#about">About</a></li>
+          <li class="nav-cta"><a class="button button-ghost" href="#contact">Get in touch</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section id="top" class="wrap hero">
+      <div class="hero-text">
+        <p class="tagline">
+          {
+            site.tagline.map((word, i) => (
+              <>
+                {i > 0 && <span class="dot"> · </span>}
+                {word}
+              </>
+            ))
+          }
+        </p>
+        <h1>{site.hero.title}</h1>
+        <p class="lede">{site.hero.lede}</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#contact">Request a quote</a>
+          <a class="button button-ghost" href="#services">See services</a>
+        </div>
+      </div>
+
+      <figure class="scope" aria-label={`Summary of what ${site.name} covers`}>
+        <figcaption class="scope-bar">scope.yml</figcaption>
+        <pre><code><span class="k">tester</span>: <span class="s">{site.owner}</span>
+<span class="k">certs</span>: [<span class="s">{site.certs.map((c) => c.name).join(", ")}</span>]
+<span class="k">pentests_delivered</span>: <span class="s">{site.pentests}</span>
+<span class="k">training_topics</span>:
+{site.trainingTopics.map((t) => <>  - <span class="s">{t}</span>{"\n"}</>)}<span class="k">targets</span>:
+  - <span class="s">web applications</span>
+  - <span class="s">APIs</span>
+  - <span class="s">mobile: [android, ios]</span>
+  - <span class="s">IoT devices</span>
+<span class="k">also</span>:
+  - <span class="s">integrations</span>
+{site.locationShort.map((line, i) => <>{i > 0 && "\n"}<span class="c"># {line}</span></>)}</code></pre>
+      </figure>
+    </section>
+  </div>
+
+  <main>
+    <section id="services" class="band">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Services</p>
+          <h2>What I can help with</h2>
+        </div>
+        <div class="services">
+          {
+            site.services.map((s) => (
+              <article class="service">
+                <h3>{s.title}</h3>
+                <p>{s.body}</p>
+                <ul class="tags">
+                  {s.tags.map((t) => (
+                    <li class="tag">{t}</li>
+                  ))}
+                </ul>
+              </article>
+            ))
+          }
+        </div>
+        <div class="industries">
+          <span class="eyebrow">Industries I've worked in</span>
+          <ul>
+            {site.industries.map((i) => <li>{i}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="band">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Process</p>
+          <h2>How a training runs</h2>
+        </div>
+        <ol class="steps">
+          {
+            site.trainingSteps.map((step, i) => (
+              <li class="step">
+                <span class="step-num">{String(i + 1).padStart(2, "0")}</span>
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+              </li>
+            ))
+          }
+        </ol>
+        <div class="section-head section-head-next">
+          <h2>How a pentest runs</h2>
+        </div>
+        <ol class="steps">
+          {
+            site.steps.map((step, i) => (
+              <li class="step">
+                <span class="step-num">{String(i + 1).padStart(2, "0")}</span>
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section id="about" class="band">
+      <div class="wrap about">
+        <div class="about-text">
+          <p class="eyebrow">About</p>
+          <h2>Hi, I'm {site.owner}.</h2>
+          <p>
+            I've delivered {site.pentests} penetration tests across web applications, APIs, mobile
+            apps (mostly Android, iOS too) and IoT devices. {site.name} is the company I use for that
+            work, so you deal directly with the person testing your systems.
+          </p>
+          <p>
+            Clients range from finance and fintech to e-commerce, IoT vendors and product companies.
+          </p>
+          <p>
+            Building on that experience, I also run security trainings for development and DevOps
+            teams, and build integrations around security tools.
+          </p>
+        </div>
+        <dl class="facts">
+          <div class="fact fact-highlight">
+            <dt>Pentests delivered</dt>
+            <dd>{site.pentests}</dd>
+          </div>
+          {
+            site.certs.map((c) => (
+              <div class="fact">
+                <dt>Certification</dt>
+                <dd>
+                  {c.name}
+                  <small>{c.detail}</small>
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <div class="theme-dark closing">
+    <section id="contact" class="wrap contact">
+      <p class="eyebrow">Contact</p>
+      <h2>Tell me what your team needs.</h2>
+      <p class="contact-lede">
+        Send a short note about your team and what you're looking for: a training, a security
+        assessment or an integration. I'll reply with questions or a proposal.
+      </p>
+      <div class="email-row">
+        <a class="email" href={`mailto:${site.email}`}>{site.email}</a>
+        <button class="button button-ghost" type="button" id="copy-email" data-copy={site.email}>
+          Copy address
+        </button>
+      </div>
+      <p class="contact-meta">{site.location}</p>
+    </section>
+
+    <footer class="wrap site-footer">
+      <a class="logo" href="#top">
+        <img
+          src="/brand/cortexdefense-lockup-dark-tagline.svg"
+          width="899"
+          height="242"
+          alt={`${site.name}: ${site.tagline.join(" · ")}`}
+        />
+      </a>
+      <div class="footer-meta">
+        <span>&copy; {year} {site.legalName}</span>
+        <span class="legal">CUI {site.cui} &middot; Reg. Com. {site.regCom}</span>
+        <span class="legal">{site.address}</span>
+      </div>
+    </footer>
+  </div>
+
+  <script is:inline>
+    const copyBtn = document.getElementById("copy-email");
+    copyBtn?.addEventListener("click", async () => {
+      const label = copyBtn.textContent;
+      try {
+        await navigator.clipboard.writeText(copyBtn.dataset.copy);
+        copyBtn.textContent = "Copied";
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(document.querySelector(".email"));
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        copyBtn.textContent = "Press Ctrl+C";
+      }
+      setTimeout(() => (copyBtn.textContent = label), 2000);
+    });
+  </script>
+</Base>

@@ -1,0 +1,13 @@
+# Dependencies and build output
+node_modules/
+dist/
+.astro/
+
+# The brand package as delivered; its contents are unpacked in branding/
+cortexdefense-branding.zip
+
+# Local noise
+.env
+.env.*
+npm-debug.log*
+.DS_Store
