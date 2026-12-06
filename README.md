@@ -2,7 +2,7 @@
 
 The website of CortexDefense: security training, penetration testing and integrations.
 
-Live at <https://cortexdefense.github.io>.
+Live at <https://cortexdefense.ro>.
 
 Built with [Astro](https://astro.build) as a static site.
 
@@ -32,4 +32,5 @@ npm run preview   # serve the build from dist/
 
 Every push to `main` builds the site and publishes it to GitHub Pages, using
 `.github/workflows/deploy.yml`. In the repository settings, Pages must have
-**Source** set to **GitHub Actions**.
+**Source** set to **GitHub Actions**. The custom domain (`cortexdefense.ro`) is
+also configured there; with Actions deployments no `CNAME` file is needed.
