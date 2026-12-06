@@ -1,6 +1,7 @@
 ---
 import "../styles/colors.css";
 import "../styles/global.css";
+import { site } from "../data/site";
 
 interface Props {
   title: string;
@@ -27,6 +28,17 @@ const { title, description } = Astro.props;
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
     />
     <title>{title}</title>
+    {
+      /* Production builds only, so local dev visits are not counted. */
+      import.meta.env.PROD && site.cloudflareAnalyticsToken && (
+        <script
+          is:inline
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={JSON.stringify({ token: site.cloudflareAnalyticsToken })}
+        />
+      )
+    }
   </head>
   <body>
     <slot />

@@ -14,6 +14,10 @@ export const site = {
   regCom: "J2021002687125",
   address: "Str. Observatorului nr. 13, Cluj-Napoca, jud. Cluj, 400500",
 
+  // Cloudflare Web Analytics site token (public: it ends up in the page HTML).
+  // Cookieless, so no consent banner is needed. Leave empty to turn analytics off.
+  cloudflareAnalyticsToken: "ec73827c49bd49bcb5a0692467da9a42",
+
   tagline: ["Break", "Fix", "Repeat"],
 
   hero: {
