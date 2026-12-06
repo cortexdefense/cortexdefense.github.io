@@ -5,7 +5,7 @@ export const site = {
   name: "CortexDefense",
   legalName: "Cortex Defense S.R.L.",
   owner: "Cristian",
-  email: "cortexdefense@gmail.com", // TODO: switch to an @cortexdefense.ro redirect address once set up
+  email: "contact@cortexdefense.ro",
   location: "Based in Cluj-Napoca, Romania, working with clients worldwide",
   // The same line, split for the narrow scope.yml card in the hero (one comment line each).
   locationShort: ["based in cluj-napoca, romania", "working with clients worldwide"],
