@@ -1,8 +1,9 @@
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  // Set this once the domain exists, e.g. "https://cortexdefense.ro"
-  // site: "https://example.com",
+  // The public URL of the site. Change this when a custom domain is set up,
+  // e.g. "https://cortexdefense.ro".
+  site: "https://cortexdefense.github.io",
   build: {
     // One self-contained HTML file per page; the CSS is small.
     inlineStylesheets: "always",
